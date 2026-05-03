@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movie SPA - TMDB Edition</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary sticky-top shadow">
+  <div class="container-fluid px-4">
+    <a class="navbar-brand fw-bold fs-4" href="#">🎬 Media Center SPA</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+      aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto gap-2 mt-2 mt-lg-0">
+        <li class="nav-item">
+          <button class="btn btn-outline-light" id="btn-search-view">🔍 Search Engine</button>
+        </li>
+        <li class="nav-item">
+          <button class="btn btn-outline-light" id="btn-popular">⭐ Popular Items</button>
+        </li>
+        <li class="nav-item">
+          <button class="btn btn-outline-light" id="btn-bookshelf">🔥 Trending</button>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<main id="app" class="container-fluid mt-4 px-4">
+
+  <!-- View Toggle Controls -->
+  <div class="row mb-3">
+    <div class="col text-center">
+      <div class="btn-group shadow-sm" role="group" aria-label="View mode">
+        <button class="btn btn-secondary" id="grid-mode">⊞ Grid View</button>
+        <button class="btn btn-secondary" id="list-mode">☰ List View</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Search Section -->
+  <section id="search-section">
+    <div class="row justify-content-center mb-4">
+      <div class="col-12 col-md-7 col-lg-5">
+        <div class="input-group shadow-sm">
+          <input type="text" id="query" class="form-control form-control-lg" placeholder="Search movies..." />
+          <button class="btn btn-primary btn-lg" id="btn-do-search">Search</button>
+        </div>
+      </div>
+    </div>
+    <div id="search-results" class="grid-view row g-3"></div>
+  </section>
+
+  <!-- Collection Section -->
+  <section id="collection-section" style="display:none;">
+    <h2 id="collection-title" class="text-center mb-4 fw-bold">Collection</h2>
+    <div id="collection-results" class="grid-view row g-3"></div>
+  </section>
+
+  <!-- Pagination -->
+  <div class="d-flex justify-content-center align-items-center gap-3 my-5">
+    <button class="btn btn-outline-primary px-4" id="prev-page">← Previous</button>
+    <span id="page-info" class="fw-bold fs-5 text-muted">Page 1</span>
+    <button class="btn btn-outline-primary px-4" id="next-page">Next →</button>
+  </div>
+
+</main>
+
+<!-- Details Modal -->
+<div class="modal fade" id="details-panel" tabindex="-1" aria-labelledby="detailsModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-xl modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header bg-primary text-white">
+        <h5 class="modal-title fw-bold" id="detailsModalLabel">🎬 Movie Details</h5>
+        <button type="button" class="btn-close btn-close-white" id="close-details" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body p-4" id="details-content"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Mustache Templates -->
+<script id="movie-card-template" type="x-tmpl-mustache">
+{{#items}}
+<div class="col-6 col-md-4 col-lg-3 col-xl-2">
+  <div class="card h-100 movie-card shadow-sm border-0" data-id="{{id}}" style="cursor:pointer;">
+    <img src="{{poster}}" class="card-img-top" alt="{{title}}" loading="lazy">
+    <div class="card-body p-2">
+      <h6 class="card-title mb-1 fw-semibold" style="font-size:0.85rem;">{{title}}</h6>
+      <p class="card-text text-muted" style="font-size:0.78rem;">{{year}} &nbsp;⭐ {{rating}}</p>
+    </div>
+  </div>
+</div>
+{{/items}}
+</script>
+
+<script id="detail-template" type="x-tmpl-mustache">
+<div class="row g-4">
+  <div class="col-12 col-md-4 text-center">
+    <img src="{{poster}}" class="img-fluid rounded shadow" alt="{{title}}" style="max-height:420px; object-fit:cover;">
+  </div>
+  <div class="col-12 col-md-8">
+    <h2 class="fw-bold mb-3">{{title}}</h2>
+    <table class="table table-bordered table-striped table-hover align-middle mb-4">
+      <tbody>
+        <tr>
+          <th class="bg-light" style="width:35%">📅 Release Date</th>
+          <td>{{year}}</td>
+        </tr>
+        <tr>
+          <th class="bg-light">🌐 Language</th>
+          <td>{{language}}</td>
+        </tr>
+        <tr>
+          <th class="bg-light">⭐ Rating</th>
+          <td><span class="badge bg-warning text-dark fs-6">{{rating}}</span></td>
+        </tr>
+        <tr>
+          <th class="bg-light">💰 Budget</th>
+          <td>${{budget}}</td>
+        </tr>
+      </tbody>
+    </table>
+    <h5 class="fw-semibold">📖 Overview</h5>
+    <p class="text-muted lh-lg">{{description}}</p>
+  </div>
+</div>
+</script>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/mustache@4.2.0/mustache.min.js"></script>
+<script src="app.js"></script>
+
+</body>
+</html>
