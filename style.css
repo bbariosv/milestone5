@@ -1,0 +1,143 @@
+/* ─── BASE ──────────────────────────────────────────────────────────────────── */
+body {
+    font-family: "Times New Roman", Times, serif;
+    background-color: #f4f7f6;
+    color: #333;
+    line-height: 1.6;
+}
+
+/* ─── NAVBAR OVERRIDE ───────────────────────────────────────────────────────── */
+.navbar {
+    background-color: #557a95 !important;
+}
+
+.navbar-brand {
+    letter-spacing: 0.5px;
+}
+
+/* ─── MOVIE CARDS ───────────────────────────────────────────────────────────── */
+.movie-card {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.movie-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15) !important;
+}
+
+.movie-card .card-img-top {
+    height: 260px;
+    object-fit: cover;
+}
+
+/* ─── GRID VIEW ─────────────────────────────────────────────────────────────── */
+#search-results.grid-view,
+#collection-results.grid-view {
+    display: flex !important;
+    flex-wrap: wrap;
+}
+
+/* ─── LIST VIEW ─────────────────────────────────────────────────────────────── */
+#search-results.list-view,
+#collection-results.list-view {
+    display: flex !important;
+    flex-direction: column;
+    gap: 12px;
+}
+
+#search-results.list-view > div,
+#collection-results.list-view > div {
+    width: 100% !important;
+    max-width: 100% !important;
+    flex: 0 0 100% !important;
+}
+
+#search-results.list-view .card,
+#collection-results.list-view .card {
+    flex-direction: row;
+    max-height: 160px;
+}
+
+#search-results.list-view .card-img-top,
+#collection-results.list-view .card-img-top {
+    width: 110px;
+    height: 160px;
+    object-fit: cover;
+    border-radius: 8px 0 0 8px;
+}
+
+#search-results.list-view .card-body,
+#collection-results.list-view .card-body {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* ─── DETAILS MODAL ─────────────────────────────────────────────────────────── */
+.modal-header {
+    background-color: #557a95;
+}
+
+.modal-content {
+    border: none;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+/* ─── PAGINATION ────────────────────────────────────────────────────────────── */
+.btn-outline-primary {
+    border-color: #557a95;
+    color: #557a95;
+}
+
+.btn-outline-primary:hover {
+    background-color: #557a95;
+    border-color: #557a95;
+}
+
+/* ─── BUTTONS ───────────────────────────────────────────────────────────────── */
+.btn-primary {
+    background-color: #557a95;
+    border-color: #557a95;
+}
+
+.btn-primary:hover {
+    background-color: #446680;
+    border-color: #446680;
+}
+
+/* ─── COLLECTION TITLE ──────────────────────────────────────────────────────── */
+#collection-title {
+    color: #557a95;
+    border-bottom: 2px solid #b2d8d8;
+    padding-bottom: 10px;
+    display: inline-block;
+    width: 100%;
+    text-align: center;
+}
+
+/* ─── RESPONSIVE TWEAKS ─────────────────────────────────────────────────────── */
+@media (max-width: 576px) {
+    .movie-card .card-img-top {
+        height: 200px;
+    }
+
+    .navbar-brand {
+        font-size: 1.1rem;
+    }
+}
+
+@media (max-width: 768px) {
+    #search-results.list-view .card,
+    #collection-results.list-view .card {
+        max-height: 130px;
+    }
+
+    #search-results.list-view .card-img-top,
+    #collection-results.list-view .card-img-top {
+        width: 90px;
+        height: 130px;
+    }
+}
